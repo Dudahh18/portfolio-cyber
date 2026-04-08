@@ -12,10 +12,21 @@
 - [x] Refinar responsividade e manter estética cyber roxa/feminina
 
 ## Rodada atual (multilíngue + backend de e-mail)
-- [ ] Criar backend Node.js (`server.js`) com endpoint `POST /api/contact`
-- [ ] Criar `package.json` e dependências (`express`, `nodemailer`, `dotenv`, `cors`)
-- [ ] Criar `.env.example` com variáveis SMTP
-- [ ] Atualizar `script.js` para envio via `fetch('/api/contact')`
-- [ ] Atualizar `index.html` para mostrar status de envio
-- [ ] Ajustar `styles.css` para feedback visual de envio
-- [ ] Instalar dependências e validar execução
+- [x] Criar backend Node.js (`server.js`) com endpoint `POST /api/contact`
+- [x] Criar `package.json` e dependências (`express`, `nodemailer`, `dotenv`, `cors`)
+- [x] Criar `.env.example` com variáveis SMTP
+- [x] Atualizar `script.js` para envio via `fetch('/api/contact')`
+- [x] Atualizar `index.html` para mostrar status de envio
+- [x] Ajustar `styles.css` para feedback visual de envio
+- [x] Instalar dependências e validar execução
+
+## Rodada atual (deploy backend Render + integração produção)
+- [ ] Preparar backend para deploy no Render
+- [ ] Atualizar `script.js` para usar URL de API em produção
+- [ ] Commit e push das alterações no GitHub
+- [ ] Validar endpoint em produção (`/health` e `/api/contact`)
+
+## Rodada atual (hardening de mensagens e exposição)
+- [x] Ocultar detalhes técnicos de falha no frontend (`script.js`)
+- [x] Ocultar detalhes técnicos de falha no backend (`server.js`)
+- [x] Restringir CORS via `ALLOWED_ORIGIN` no backend (`server.js`)

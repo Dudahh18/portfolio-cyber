@@ -7,7 +7,13 @@ require("dotenv").config();
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-app.use(cors());
+const allowedOrigin = process.env.ALLOWED_ORIGIN;
+
+app.use(
+  cors({
+    origin: allowedOrigin ? allowedOrigin : true
+  })
+);
 app.use(express.json());
 app.use(express.static(__dirname));
 
@@ -55,10 +61,15 @@ app.post("/api/contact", async (req, res) => {
 
     return res.json({ ok: true, message: "E-mail enviado com sucesso." });
   } catch (error) {
-    console.error("Erro ao enviar e-mail:", error);
+    console.error("Erro ao enviar e-mail:", {
+      message: error?.message,
+      code: error?.code,
+      response: error?.response
+    });
+
     return res.status(500).json({
       ok: false,
-      error: "Falha ao enviar e-mail. Verifique configuração SMTP."
+      error: "Não foi possível enviar sua mensagem agora. Tente novamente em instantes."
     });
   }
 });

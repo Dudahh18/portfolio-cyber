@@ -308,7 +308,7 @@ if (contactForm) {
       contactForm.reset();
     } catch (error) {
       if (formStatus) {
-        formStatus.textContent = "Não foi possível enviar. Verifique se o servidor está rodando e se o SMTP está configurado.";
+        formStatus.textContent = "Não foi possível enviar sua mensagem agora. Tente novamente em instantes.";
         formStatus.className = "form-status error";
       }
     }
