@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maria Eduarda | Portfólio Ciber</title>
+  <meta name="description" content="Portfólio de Maria Eduarda Alves de Oliveira - Cibersegurança, Infraestrutura e Defesa Cibernética." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="matrixRain" aria-hidden="true"></canvas>
+  <div class="bg-grid"></div>
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <header class="topbar">
+    <div class="brand">ME<span>//CYBER</span></div>
+    <nav>
+      <a href="#sobre" data-i18n="nav.about">Sobre</a>
+      <a href="#experiencia" data-i18n="nav.experience">Experiência</a>
+      <a href="#projetos" data-i18n="nav.projects">Projetos</a>
+      <a href="#metricas" data-i18n="nav.metrics">Métricas</a>
+      <a href="#certificados" data-i18n="nav.certs">Certificados</a>
+      <a href="#contato" data-i18n="nav.contact">Contato</a>
+    </nav>
+
+    <div class="lang-switch" role="group" aria-label="Language selector">
+      <button class="lang-btn active" data-lang="pt">PT</button>
+      <button class="lang-btn" data-lang="en">EN</button>
+      <button class="lang-btn" data-lang="es">ES</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero section reveal">
+      <p class="kicker" data-i18n="hero.kicker">PORTFÓLIO • CYBER GIRL • INTERATIVO</p>
+      <h1>Maria Eduarda Alves de Oliveira</h1>
+      <p class="subtitle" data-i18n="hero.subtitle">
+        Estudante de Ciência da Computação focada em <strong>defesa cibernética</strong>,
+        infraestrutura de TI e práticas ofensivas/defensivas.
+      </p>
+      <div class="hero-cta">
+        <a class="btn primary" href="mailto:mealvesdeoliveira25@gmail.com" data-i18n="hero.cta">Entrar em contato</a>
+        <a class="btn" href="https://github.com/Dudahh18" target="_blank" rel="noreferrer">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/maria-eduarda-a-58238b1a1/" target="_blank" rel="noreferrer">LinkedIn</a>
+      </div>
+    </section>
+
+    <section id="sobre" class="section reveal">
+      <h2 data-i18n="about.title">Sobre</h2>
+      <p data-i18n="about.text">
+        Sou estudante de Ciência da Computação com foco em Segurança da Informação e Infraestrutura de TI.
+        Tenho experiência com redes, gerenciamento de acessos, VPNs e controle de permissões.
+        Estou me especializando em cibersegurança ofensiva e defensiva, com interesse em GRC, LGPD e defesa de perímetro.
+      </p>
+    </section>
+
+    <section id="experiencia" class="section reveal">
+      <h2 data-i18n="experience.title">Experiência Profissional</h2>
+      <div class="timeline">
+        <div class="item">
+          <h3 data-i18n="experience.item1">Estagiária de Infraestrutura • Atlantic Nickel</h3>
+          <p class="meta">Jun 2025 – Atualmente</p>
+        </div>
+        <div class="item">
+          <h3 data-i18n="experience.item2">Estagiária de Infraestrutura • Friopeças</h3>
+          <p class="meta">Fev 2025 – Mai 2025</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <h2 data-i18n="skills.title">Atuação Técnica</h2>
+      <ul class="list">
+        <li data-i18n="skills.s1">Suporte técnico a usuários finais (hardware, software e sistemas corporativos)</li>
+        <li data-i18n="skills.s2">Gerenciamento de chamados via Service Desk</li>
+        <li data-i18n="skills.s3">Administração básica de Active Directory (usuários, grupos, OUs, permissões)</li>
+        <li data-i18n="skills.s4">Gerenciamento de File Server e permissões por grupos/usuários</li>
+        <li data-i18n="skills.s5">Administração Microsoft 365 (Azure AD / Entra ID)</li>
+        <li data-i18n="skills.s6">Configuração e suporte de VPN corporativa</li>
+        <li data-i18n="skills.s7">Onboarding e offboarding de colaboradores</li>
+        <li data-i18n="skills.s8">Apoio em políticas de Segurança da Informação e monitoramento básico</li>
+      </ul>
+    </section>
+
+    <section id="projetos" class="section reveal">
+      <h2 data-i18n="projects.title">Projetos</h2>
+      <div class="projects-grid">
+        <article class="project-card">
+          <p class="project-tag">Blue Team</p>
+          <h3 data-i18n="projects.p1t">Monitoramento de Logs</h3>
+          <p data-i18n="projects.p1d">Detecção de comportamento suspeito com análise contínua de eventos.</p>
+        </article>
+        <article class="project-card">
+          <p class="project-tag">Infra + Segurança</p>
+          <h3 data-i18n="projects.p2t">Hardening Windows</h3>
+          <p data-i18n="projects.p2d">Reforço de segurança com políticas, permissões e baseline de configuração.</p>
+        </article>
+        <article class="project-card">
+          <p class="project-tag">GRC / LGPD</p>
+          <h3 data-i18n="projects.p3t">Mapeamento de Riscos</h3>
+          <p data-i18n="projects.p3d">Identificação de ameaças e priorização de mitigação em ambiente corporativo.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="metricas" class="section reveal">
+      <h2 data-i18n="metrics.title">Cyber Metrics</h2>
+      <div class="metrics">
+        <div class="metric">
+          <p data-i18n="metrics.m1">Infraestrutura</p>
+          <div class="bar"><span style="--fill: 86%"></span></div>
+        </div>
+        <div class="metric">
+          <p data-i18n="metrics.m2">Blue Team</p>
+          <div class="bar"><span style="--fill: 74%"></span></div>
+        </div>
+        <div class="metric">
+          <p data-i18n="metrics.m3">GRC / LGPD</p>
+          <div class="bar"><span style="--fill: 68%"></span></div>
+        </div>
+      </div>
+      <div class="rings">
+        <div class="ring" style="--value:82"><span>82%</span><small data-i18n="metrics.r1">Disciplina</small></div>
+        <div class="ring" style="--value:76"><span>76%</span><small data-i18n="metrics.r2">Resposta</small></div>
+        <div class="ring" style="--value:71"><span>71%</span><small data-i18n="metrics.r3">Evolução</small></div>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <h2 data-i18n="education.title">Formação</h2>
+      <ul class="list">
+        <li data-i18n="education.e1"><strong>Bacharelado em Ciência da Computação</strong> — Dom Helder Escola Superior (fev/2024 – dez/2027, em andamento)</li>
+        <li data-i18n="education.e2"><strong>Ensino Médio</strong> — Colégio Santa Maria Minas (jan/2021 – dez/2023)</li>
+      </ul>
+    </section>
+
+    <section class="section reveal">
+      <h2 data-i18n="languages.title">Idiomas</h2>
+      <ul class="list">
+        <li data-i18n="languages.l1">Inglês — básico (em progresso, com foco em leitura técnica)</li>
+        <li data-i18n="languages.l2">Espanhol — intermediário</li>
+      </ul>
+    </section>
+
+    <section id="certificados" class="section reveal">
+      <h2 data-i18n="certs.title">Certificados</h2>
+      <div class="chips">
+        <span>Segurança em Tecnologia da Informação — Fundação Bradesco</span>
+        <span>Conhecimentos de Cibersegurança: Terminologias — LinkedIn Learning</span>
+        <span>Cybersecurity Foundations: GRC — LinkedIn Learning</span>
+        <span>LGPD — Fundação Bradesco</span>
+        <span>Panorama das Ameaças à Cibersegurança — LinkedIn Learning</span>
+        <span>Fundamentos de Cibersegurança — LinkedIn Learning</span>
+        <span>Microsoft Copilot para Segurança — LinkedIn Learning</span>
+        <span>Fundamentos para Carreira em Cibersegurança (Microsoft + LinkedIn)</span>
+      </div>
+    </section>
+
+    <section id="contato" class="section reveal">
+      <h2 data-i18n="contact.title">Contato</h2>
+      <p data-i18n="contact.subtitle">Para oportunidades na área de cibersegurança e infraestrutura, entre em contato por:</p>
+      <p><strong>E-mail:</strong> <a href="mailto:mealvesdeoliveira25@gmail.com">mealvesdeoliveira25@gmail.com</a></p>
+      <p><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/maria-eduarda-a-58238b1a1/" target="_blank" rel="noreferrer">/maria-eduarda-a-58238b1a1</a></p>
+      <p><strong>GitHub:</strong> <a href="https://github.com/Dudahh18" target="_blank" rel="noreferrer">@Dudahh18</a></p>
+
+      <form id="contactForm" class="contact-form">
+        <div class="form-grid">
+          <label data-i18n="form.nameLabel">
+            Nome
+            <input type="text" id="nome" name="nome" required />
+          </label>
+          <label data-i18n="form.emailLabel">
+            Seu e-mail
+            <input type="email" id="email" name="email" required />
+          </label>
+        </div>
+        <label data-i18n="form.subjectLabel">
+          Assunto
+          <input type="text" id="assunto" name="assunto" required />
+        </label>
+        <label data-i18n="form.messageLabel">
+          Mensagem
+          <textarea id="mensagem" name="mensagem" rows="6" required></textarea>
+        </label>
+        <button type="submit" class="btn primary" data-i18n="form.sendBtn">Enviar e-mail</button>
+        <p id="formStatus" class="form-status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 • Maria Eduarda Alves de Oliveira • Cyber Portfolio</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
