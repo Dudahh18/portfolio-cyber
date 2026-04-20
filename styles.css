@@ -311,9 +311,9 @@ p {
 
 .rings {
   display: grid;
-  grid-template-columns: repeat(5, minmax(140px, 1fr));
+  grid-template-columns: repeat(5, minmax(110px, 1fr));
   justify-items: center;
-  gap: 16px;
+  gap: 14px;
 }
 
 .rings-all-circular {
@@ -330,7 +330,7 @@ p {
 
 .ring {
   --value: 70;
-  --size: 136px;
+  --size: 110px;
   --thickness: 14%;
   position: relative;
   width: var(--size);
@@ -373,16 +373,18 @@ p {
   display: grid;
   justify-items: center;
   gap: 8px;
+  width: 100%;
+  max-width: 120px;
 }
 
 .ring-card small {
   display: block;
   color: var(--muted);
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   font-weight: 600;
   line-height: 1.2;
   text-align: center;
-  max-width: 140px;
+  max-width: 120px;
 }
 
 .certificates-grid {
@@ -504,12 +506,21 @@ footer {
   }
 
   .rings {
-    grid-template-columns: repeat(2, minmax(140px, 1fr));
-    gap: 14px;
+    grid-template-columns: repeat(3, minmax(100px, 1fr));
+    gap: 12px;
   }
 
   .ring {
-    --size: 124px;
+    --size: 96px;
+  }
+
+  .ring-card {
+    max-width: 108px;
+  }
+
+  .ring-card small {
+    font-size: 0.74rem;
+    max-width: 108px;
   }
 
   .certificate-card {
