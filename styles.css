@@ -17,7 +17,7 @@ html, body {
   margin: 0;
   padding: 0;
   font-family: "Inter", sans-serif;
-  background: radial-gradient(circle at 10% 10%, #f8f4ff 0, var(--bg) 55%) fixed;
+  background: #f7f4fb;
   color: var(--text);
   scroll-behavior: smooth;
 }
@@ -33,19 +33,20 @@ body {
   inset: 0;
   width: 100%;
   height: 100%;
-  z-index: -6;
-  opacity: 0.08;
+  z-index: -1;
+  opacity: 0.28;
+  pointer-events: none;
 }
 
 .bg-grid {
   position: fixed;
   inset: 0;
   background-image:
-    linear-gradient(rgba(174, 137, 206, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(174, 137, 206, 0.06) 1px, transparent 1px);
+    linear-gradient(rgba(174, 137, 206, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(174, 137, 206, 0.05) 1px, transparent 1px);
   background-size: 34px 34px;
   mask-image: radial-gradient(circle at 50% 50%, black 30%, transparent 100%);
-  z-index: -5;
+  z-index: -2;
 }
 
 .bg-glow {
@@ -310,45 +311,78 @@ p {
 
 .rings {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(5, minmax(140px, 1fr));
+  justify-items: center;
+  gap: 16px;
+}
+
+.rings-all-circular {
+  margin-top: 8px;
+  margin-bottom: 14px;
+}
+
+.metrics-subtitle {
+  margin: 16px 0 8px;
+  color: #8a64aa;
+  font-family: "Orbitron", sans-serif;
+  font-size: 1rem;
 }
 
 .ring {
   --value: 70;
+  --size: 136px;
+  --thickness: 14%;
   position: relative;
-  width: 100%;
-  aspect-ratio: 1 / 1;
+  width: var(--size);
+  height: var(--size);
   border-radius: 50%;
   display: grid;
   place-items: center;
   background:
     conic-gradient(from -90deg, #b78ecf calc(var(--value) * 1%), rgba(120, 96, 148, 0.16) 0);
+  transform: scale(0.86);
+  opacity: 0;
+  animation: ringIn 700ms ease forwards, ringPulse 3s ease-in-out infinite;
 }
+
+.ring:nth-child(1) { animation-delay: 120ms, 1s; }
+.ring:nth-child(2) { animation-delay: 240ms, 1.2s; }
+.ring:nth-child(3) { animation-delay: 360ms, 1.4s; }
 
 .ring::before {
   content: "";
   position: absolute;
-  inset: 12%;
+  inset: var(--thickness);
   border-radius: 50%;
   background: rgba(248, 244, 252, 0.96);
 }
 
-.ring span,
-.ring small {
+.ring span {
   position: relative;
   z-index: 1;
+  text-align: center;
 }
 
 .ring span {
   font-family: "Orbitron", sans-serif;
-  font-size: 1.05rem;
+  font-size: 1.02rem;
+  line-height: 1;
 }
 
-.ring small {
+.ring-card {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+}
+
+.ring-card small {
   display: block;
   color: var(--muted);
-  margin-top: 2px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  max-width: 140px;
 }
 
 .certificates-grid {
@@ -442,10 +476,40 @@ footer {
   to { width: var(--fill); }
 }
 
+@keyframes ringIn {
+  from {
+    transform: scale(0.7);
+    opacity: 0;
+    filter: blur(2px);
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+@keyframes ringPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 rgba(177, 122, 199, 0);
+  }
+  50% {
+    box-shadow: 0 0 14px rgba(177, 122, 199, 0.22);
+  }
+}
+
 @media (max-width: 980px) {
-  .projects-grid,
-  .rings {
+  .projects-grid {
     grid-template-columns: 1fr;
+  }
+
+  .rings {
+    grid-template-columns: repeat(2, minmax(140px, 1fr));
+    gap: 14px;
+  }
+
+  .ring {
+    --size: 124px;
   }
 
   .certificate-card {

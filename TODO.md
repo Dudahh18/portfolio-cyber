@@ -44,3 +44,9 @@
 - [x] Estilizar grid responsivo dos certificados (`styles.css`)
 - [x] Ajustar para layout horizontal com rolagem lateral dos certificados
 - [ ] Validar renderização da seção de certificados
+
+## Rodada atual (cyber metrics com círculos menores e animados)
+- [x] Reduzir tamanho dos gráficos circulares em `#metricas` (`styles.css`)
+- [x] Ajustar layout dos anéis para formato compacto e consistente (`styles.css`)
+- [x] Adicionar animação suave nos gráficos circulares (`styles.css`)
+- [ ] Validar visual e animação em desktop/mobile
