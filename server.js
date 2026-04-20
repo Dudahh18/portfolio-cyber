@@ -32,6 +32,17 @@ app.post("/api/contact", async (req, res) => {
       });
     }
 
+    const requiredEnvVars = ["SMTP_HOST", "SMTP_PORT", "SMTP_USER", "SMTP_PASS"];
+    const missingEnvVars = requiredEnvVars.filter((key) => !process.env[key]);
+
+    if (missingEnvVars.length > 0) {
+      console.error("Configuração SMTP ausente:", missingEnvVars);
+      return res.status(500).json({
+        ok: false,
+        error: "Serviço de e-mail indisponível no momento. Tente novamente mais tarde."
+      });
+    }
+
     const transporter = nodemailer.createTransport({
       host: process.env.SMTP_HOST,
       port: Number(process.env.SMTP_PORT || 587),
@@ -41,6 +52,8 @@ app.post("/api/contact", async (req, res) => {
         pass: process.env.SMTP_PASS
       }
     });
+
+    await transporter.verify();
 
     const toEmail = process.env.CONTACT_TO || "mealvesdeoliveira25@gmail.com";
 
@@ -64,7 +77,8 @@ app.post("/api/contact", async (req, res) => {
     console.error("Erro ao enviar e-mail:", {
       message: error?.message,
       code: error?.code,
-      response: error?.response
+      response: error?.response,
+      command: error?.command
     });
 
     return res.status(500).json({

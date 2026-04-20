@@ -30,3 +30,17 @@
 - [x] Ocultar detalhes técnicos de falha no frontend (`script.js`)
 - [x] Ocultar detalhes técnicos de falha no backend (`server.js`)
 - [x] Restringir CORS via `ALLOWED_ORIGIN` no backend (`server.js`)
+
+## Rodada atual (correção envio formulário de contato)
+- [x] Validar variáveis SMTP no backend (`server.js`)
+- [x] Verificar conexão SMTP antes do envio (`server.js`)
+- [x] Melhorar mensagens de erro retornadas pela API/frontend (`server.js` e `script.js`)
+- [x] Atualizar `.env.example` com configuração esperada
+- [ ] Testar fluxo crítico (`/health` e `POST /api/contact`)
+
+## Rodada atual (certificados com preview visual)
+- [x] Trocar lista textual por cards visuais na seção `#certificados` (`index.html`)
+- [x] Exibir preview dos PDFs da pasta `Certificados/` e link de abertura
+- [x] Estilizar grid responsivo dos certificados (`styles.css`)
+- [x] Ajustar para layout horizontal com rolagem lateral dos certificados
+- [ ] Validar renderização da seção de certificados

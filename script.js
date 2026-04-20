@@ -294,10 +294,15 @@ if (contactForm) {
         body: JSON.stringify({ nome, email, assunto, mensagem })
       });
 
-      const data = await response.json();
+      let data = null;
+      try {
+        data = await response.json();
+      } catch (parseError) {
+        data = null;
+      }
 
-      if (!response.ok || !data.ok) {
-        throw new Error(data.error || "Falha ao enviar");
+      if (!response.ok || !data?.ok) {
+        throw new Error(data?.error || "Não foi possível enviar sua mensagem agora. Tente novamente em instantes.");
       }
 
       if (formStatus) {
@@ -308,7 +313,7 @@ if (contactForm) {
       contactForm.reset();
     } catch (error) {
       if (formStatus) {
-        formStatus.textContent = "Não foi possível enviar sua mensagem agora. Tente novamente em instantes.";
+        formStatus.textContent = error?.message || "Não foi possível enviar sua mensagem agora. Tente novamente em instantes.";
         formStatus.className = "form-status error";
       }
     }

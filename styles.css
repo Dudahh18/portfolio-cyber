@@ -351,19 +351,61 @@ p {
   margin-top: 2px;
 }
 
-.chips {
+.certificates-grid {
   display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
+  gap: 14px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 4px 2px 10px;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
 }
 
-.chips span {
-  padding: 10px 12px;
+.certificates-grid::-webkit-scrollbar {
+  height: 10px;
+}
+
+.certificates-grid::-webkit-scrollbar-thumb {
+  background: rgba(157, 119, 200, 0.45);
   border-radius: 999px;
-  border: 1px solid rgba(255, 121, 214, 0.35);
-  color: #654a7b;
-  background: rgba(226, 210, 241, 0.7);
-  font-size: 0.9rem;
+}
+
+.certificate-card {
+  flex: 0 0 420px;
+  scroll-snap-align: start;
+  border: 1px solid rgba(177, 122, 199, 0.34);
+  background: linear-gradient(160deg, rgba(238, 230, 248, 0.9), rgba(247, 242, 252, 0.9));
+  border-radius: 14px;
+  padding: 6px;
+  display: grid;
+  gap: 6px;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.certificate-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(177, 122, 199, 0.52);
+  box-shadow: 0 8px 18px rgba(145, 111, 176, 0.14);
+}
+
+.certificate-card img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border: 1px solid rgba(177, 122, 199, 0.28);
+  border-radius: 10px;
+  background: #fff;
+  display: block;
+}
+
+.certificate-card a {
+  font-weight: 600;
+  text-decoration: none;
+  color: #7c589b;
+}
+
+.certificate-card a:hover {
+  text-decoration: underline;
 }
 
 a {
@@ -404,6 +446,10 @@ footer {
   .projects-grid,
   .rings {
     grid-template-columns: 1fr;
+  }
+
+  .certificate-card {
+    flex-basis: min(92vw, 420px);
   }
 }
 
